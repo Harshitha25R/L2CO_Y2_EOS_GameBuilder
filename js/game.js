@@ -121,9 +121,9 @@ class Game{
   c.save();c.globalAlpha=e;c.translate(0,-46*(1-e));paint();c.restore();
  }
  plan(x,y,w,h,label,current){
-  const c=this.ctx;c.save();c.setLineDash([8,7]);c.lineWidth=2.5;c.strokeStyle=current?"#FAC775":"#3F7FC0";
+  const c=this.ctx;c.save();c.setLineDash([8,7]);c.lineWidth=2.5;c.strokeStyle=current?"#FFCB47":"#7FC0AC";
   c.beginPath();c.roundRect(x,y,w,h,6);c.stroke();
-  if(label)this.text(label,x+w/2,y+h/2,current?"#FAC775":"#85B7EB","center",24);
+  if(label)this.text(label,x+w/2,y+h/2,current?"#FFCB47":"#BFE3D7","center",24);
   c.restore();
  }
  text(s,x,y,color,align="left",size=26,max){
@@ -133,9 +133,9 @@ class Game{
  draw(){
   const c=this.ctx,b=this.built,k=this.canvas.width/FIELD.w,active=Math.floor(b/3);
   const stage=p=>Math.max(0,Math.min(3,b-p*3)),still=this.mode==="still"||this.calm&&this.mode==="demo";
-  c.setTransform(k,0,0,k,0,0);c.fillStyle="#021B36";c.fillRect(0,0,FIELD.w,FIELD.h);
+  c.setTransform(k,0,0,k,0,0);c.fillStyle="#0B4539";c.fillRect(0,0,FIELD.w,FIELD.h);
   if(b<18){
-   c.strokeStyle="rgba(133,183,235,.1)";c.lineWidth=1;c.beginPath();
+   c.strokeStyle="rgba(234,247,242,.1)";c.lineWidth=1;c.beginPath();
    for(let x=30;x<FIELD.w;x+=30){c.moveTo(x,0);c.lineTo(x,FIELD.h);}
    for(let y=30;y<FIELD.h;y+=30){c.moveTo(0,y);c.lineTo(FIELD.w,y);}
    c.stroke();
@@ -148,28 +148,28 @@ class Game{
   }
   // Part 4: player name
   if(b<10)this.plan(14,14,190,52,"name",active===3);
-  this.piece(10,()=>{c.fillStyle="#0C447C";c.beginPath();c.roundRect(14,14,190,52,6);c.fill();});
-  this.piece(11,()=>this.text(look.name,28,40,"#E6F1FB","left",26,b>=12?150:162));
-  if(b>=12&&this.mode!=="play"&&this.mode!=="over")this.piece(12,()=>{c.font='600 26px "Segoe UI","Trebuchet MS",Arial,sans-serif';c.fillStyle="#FAC775";c.fillRect(32+Math.min(150,c.measureText(look.name).width),26,3,28);});
+  this.piece(10,()=>{c.fillStyle="#1B7A66";c.beginPath();c.roundRect(14,14,190,52,6);c.fill();});
+  this.piece(11,()=>this.text(look.name,28,40,"#FFFFFF","left",26,b>=12?150:162));
+  if(b>=12&&this.mode!=="play"&&this.mode!=="over")this.piece(12,()=>{c.font='600 26px "Segoe UI","Trebuchet MS",Arial,sans-serif';c.fillStyle="#FFCB47";c.fillRect(32+Math.min(150,c.measureText(look.name).width),26,3,28);});
   // Part 5: scoreboard
   if(b<13)this.plan(214,14,372,52,"scoreboard",active===4);
-  this.piece(13,()=>{c.fillStyle="#0C447C";c.beginPath();c.roundRect(214,14,372,52,6);c.fill();});
-  this.piece(14,()=>this.text(`Score ${this.score}`,232,40,"#E6F1FB"));
-  this.piece(15,()=>this.text(`Time ${Math.ceil(this.time)}`,568,40,this.mode==="play"&&this.time<=10?"#FAC775":"#E6F1FB","right"));
+  this.piece(13,()=>{c.fillStyle="#1B7A66";c.beginPath();c.roundRect(214,14,372,52,6);c.fill();});
+  this.piece(14,()=>this.text(`Score ${this.score}`,232,40,"#FFFFFF"));
+  this.piece(15,()=>this.text(`Time ${Math.ceil(this.time)}`,568,40,this.mode==="play"&&this.time<=10?"#FFCB47":"#FFFFFF","right"));
   // Part 6: paddle
   const px=this.paddle-PADDLE.w/2,third=PADDLE.w/3;
-  if(b<18){if(b<16)this.plan(px,PADDLE.y,PADDLE.w,PADDLE.h+4,"",active===5);if(b<16)this.text("paddle",this.paddle,PADDLE.y+38,active===5?"#FAC775":"#85B7EB","center",24);}
+  if(b<18){if(b<16)this.plan(px,PADDLE.y,PADDLE.w,PADDLE.h+4,"",active===5);if(b<16)this.text("paddle",this.paddle,PADDLE.y+38,active===5?"#FFCB47":"#BFE3D7","center",24);}
   c.fillStyle=LOOKS.paddle[look.paddle].colors[0];
   const paddleFill=c.fillStyle,bit=(x,w,r)=>{c.fillStyle=paddleFill;c.beginPath();c.roundRect(x,PADDLE.y,w,PADDLE.h,r);c.fill();};
   if(b>=18&&this.pop>=1)bit(px,PADDLE.w,8);
   else{this.piece(16,()=>bit(px,third-3,[8,0,0,8]));this.piece(17,()=>bit(px+third,third-3,0));this.piece(18,()=>bit(px+third*2,third,[0,8,8,0]));}
   // Part 1: random launch
   const sx=still?FIELD.w/2:this.x,sy=still?PADDLE.y-BALL_R-4:this.y;
-  if(b<3&&stage(0)===0){c.save();c.setLineDash([8,7]);c.lineWidth=2.5;c.strokeStyle="#FAC775";c.beginPath();c.moveTo(sx-150,sy-60);c.quadraticCurveTo(sx,sy-260,sx+150,sy-60);c.stroke();c.restore();this.text("launch",sx,sy-120,"#FAC775","center",24);}
+  if(b<3&&stage(0)===0){c.save();c.setLineDash([8,7]);c.lineWidth=2.5;c.strokeStyle="#FFCB47";c.beginPath();c.moveTo(sx-150,sy-60);c.quadraticCurveTo(sx,sy-260,sx+150,sy-60);c.stroke();c.restore();this.text("launch",sx,sy-120,"#FFCB47","center",24);}
   if(still||this.serving>0){
-   this.piece(1,()=>{c.strokeStyle="#85B7EB";c.lineWidth=3;c.beginPath();c.arc(sx,sy,24,0,7);c.stroke();});
+   this.piece(1,()=>{c.strokeStyle="#BFE3D7";c.lineWidth=3;c.beginPath();c.arc(sx,sy,24,0,7);c.stroke();});
    LAUNCH_ANGLES.forEach((deg,i)=>{
-    const on=!still&&this.pick===i+1,color=on?"#FAC775":"#85B7EB";
+    const on=!still&&this.pick===i+1,color=on?"#FFCB47":"#BFE3D7";
     const a=deg*Math.PI/180,ux=Math.sin(a),uy=-Math.cos(a),from=36,to=118;
     this.piece(2,()=>{
      c.strokeStyle=c.fillStyle=color;c.lineWidth=on?5:3;
@@ -181,10 +181,10 @@ class Game{
   }
   // Part 3: ball
   const ball=LOOKS.ball[look.ball].colors[0];
-  if(b<7){c.save();c.setLineDash([5,5]);c.lineWidth=2.5;c.strokeStyle=active===2?"#FAC775":"#3F7FC0";c.beginPath();c.arc(sx,sy,BALL_R,0,7);c.stroke();if(active===2)this.text("ball",sx+46,sy,"#FAC775","left",24);c.restore();}
+  if(b<7){c.save();c.setLineDash([5,5]);c.lineWidth=2.5;c.strokeStyle=active===2?"#FFCB47":"#7FC0AC";c.beginPath();c.arc(sx,sy,BALL_R,0,7);c.stroke();if(active===2)this.text("ball",sx+46,sy,"#FFCB47","left",24);c.restore();}
   if(b===7)this.piece(7,()=>{c.strokeStyle=ball;c.lineWidth=3.5;c.beginPath();c.arc(sx,sy,BALL_R-1.5,0,7);c.stroke();});
   this.piece(8,()=>{c.fillStyle=ball;c.beginPath();c.arc(sx,sy,BALL_R,0,7);c.fill();});
   this.piece(9,()=>{c.fillStyle="#fff";c.beginPath();c.arc(sx-4,sy-4,3.6,0,7);c.fill();});
-  if(this.mode==="over"){c.fillStyle="rgba(2,27,54,.82)";c.fillRect(0,76,FIELD.w,FIELD.h-76);this.text("Time’s up",300,308,"#FAC775","center",52);this.text(`You broke ${this.score} brick${this.score===1?"":"s"}`,300,366,"#E6F1FB","center",34);}
+  if(this.mode==="over"){c.fillStyle="rgba(6,44,36,.88)";c.fillRect(0,76,FIELD.w,FIELD.h-76);this.text("Time’s up",300,308,"#FFCB47","center",52);this.text(`You broke ${this.score} brick${this.score===1?"":"s"}`,300,366,"#FFFFFF","center",34);}
  }
 }

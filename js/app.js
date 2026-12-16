@@ -144,7 +144,7 @@ function showQuestion(){
   <section class="middle" aria-label="Question"><h1 class="ask">${esc(q.question)}</h1>
    <div class="reading" id="reading"><div>Read the question and look at the code first.</div><div class="reading-track"><i id="readingFill"></i></div><button class="btn quiet" id="skipBtn">I’ve read it, show the answers</button></div>
    <div id="answerArea" style="display:contents"></div></section>
-  <aside class="right" aria-label="Your game"><h2>Your game</h2>${canvasHtml(`Your game so far, ${index} of ${TOTAL} pieces built`)}${partsHtml(index)}</aside>`);
+  <aside class="right" aria-label="Your game"><h2>Your game</h2>${canvasHtml(`Your game so far, ${index} of ${TOTAL} pieces built`)}</aside>${partsHtml(index)}`);
  game.popNewest();
  $("skipBtn").onclick=reveal;
  setRun("Lock it in",false);
